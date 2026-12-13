@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: test-cell-dashboard
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ccrwalk/k8s-lab-gitops.git
+    targetRevision: main
+    path: charts/test-cell-dashboard
+    helm:
+      valueFiles:
+        - values.yaml
+        - values-lab.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: test-cell
+  syncPolicy:
+    automated:
+      prune: true       # delete things that are removed from Git
+      selfHeal: true    # undo changes made by hand
+    syncOptions:
+      - CreateNamespace=true
