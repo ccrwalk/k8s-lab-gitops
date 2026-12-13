@@ -1,0 +1,26 @@
+replicaCount: 1
+
+image:
+  repository: nginxinc/nginx-unprivileged
+  tag: "stable-alpine"
+
+service:
+  type: ClusterIP
+  port: 8080              # nginx-unprivileged listens on 8080, not 80
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: dashboard.lab.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
